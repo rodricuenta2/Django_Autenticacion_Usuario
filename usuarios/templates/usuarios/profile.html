@@ -1,0 +1,26 @@
+{% extends "usuarios/base.html" %}
+
+{% block title %}Mi Perfil{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">Panel de Usuario</h3>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">Bienvenido, {{ user.username }}!</h5>
+                <hr>
+                <p><strong>Nombre de usuario:</strong> {{ user.username }}</p>
+                <p><strong>Email:</strong> {{ user.email|default:"No registrado" }}</p>
+                <p><strong>Fecha de ingreso:</strong> {{ user.date_joined|date:"d/m/Y H:i" }}</p>
+                <p><strong>Último acceso:</strong> {{ user.last_login|date:"d/m/Y H:i" }}</p>
+                <hr>
+                <p class="text-muted">Esta es una vista protegida. Solo los usuarios autenticados pueden acceder aquí.</p>
+                <a class="btn btn-primary" href="{% url 'home' %}">Volver al inicio</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
